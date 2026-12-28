@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maré de férias</title>
+<meta name="description" content="Programação de férias da equipe, com saldo, prazos e conflitos. Funciona sem internet.">
+<meta name="theme-color" content="#a5e3ea">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="aviso" hidden><div class="in"><span id="avisoT"></span><button id="sairDemo">Sair do exemplo</button><button id="avBk">Fazer backup</button><button id="avUp">Atualizar</button></div></div>
+<header>
+<div class="in top">
+<div><h1>Maré de férias</h1><p id="frase">Quanto mais gente fora, mais a maré sobe.</p></div>
+<div class="row yr"><button id="anoM" aria-label="Ano anterior">‹</button><span id="ano"></span><button id="anoP" aria-label="Próximo ano">›</button></div>
+<div class="row"><button id="inst" hidden>Instalar</button><button id="mais">Mais opções</button></div>
+<div class="row" id="acoes"><button id="novaP">Cadastrar pessoa</button><button id="novaF" class="go">Programar férias</button></div>
+</div>
+<svg id="mar" role="img" aria-label="Maré do ano: quantidade de pessoas de férias por dia"></svg>
+</header>
+<section class="kp"><div class="in" id="kpi"></div></section>
+<main class="in">
+<p id="carrega">Buscando a programação da equipe…</p>
+<div id="vazio" hidden><h2>Mar calmo por aqui</h2><p>Cadastre a primeira pessoa e programe as férias dela. O barquinho aparece no mar, e o app acompanha saldo, prazos e conflitos.</p><div class="row"><button class="go" id="v1">Cadastrar pessoa</button><button id="v2">Colar lista da equipe</button><button id="v4">Restaurar backup</button><button id="v3">Ver com exemplo</button></div></div>
+<div id="app" hidden>
+<aside id="alBox"><h2>Pede sua atenção</h2><div class="al" id="alertas"></div></aside><div id="miolo">
+<div class="tabs" role="tablist"><button role="tab" data-tab="ano">Linha do ano</button><button role="tab" data-tab="mes">Mês</button><button role="tab" data-tab="pes">Pessoas</button><button role="tab" data-tab="age">Agenda</button></div>
+<div class="fil"><input id="busca" type="search" placeholder="Buscar nome ou função" aria-label="Buscar"><select id="area" aria-label="Filtrar por área"></select></div>
+<div class="chips" id="chips"></div>
+<div id="view"></div>
+</div></div>
+<input type="file" id="arq" accept=".json,application/json" hidden>
+</main>
+<div id="dica" hidden></div>
+<dialog id="dM"><form method="dialog"><h2>Mais opções</h2>
+<div><b>Tema</b><div class="temas" id="temas"></div></div>
+<div><b>Equipe</b><div class="gm"><button type="button" id="lista">Colar lista da equipe</button><button type="button" id="cfg">Limite, feriados e regras</button></div></div>
+<div><b>Divulgar</b><div class="gm"><button type="button" id="poster">Pôster PNG</button><button type="button" id="mapa">Mapa do ano em PDF</button><button type="button" id="csv">Planilha CSV</button><button type="button" id="ics">Agenda do celular (ICS)</button></div></div>
+<div><b>Segurança dos dados</b><p class="dica" id="segT"></p><div class="gm"><button type="button" id="bkp">Fazer backup</button><button type="button" id="rest">Restaurar backup</button></div><div id="pontos"></div></div>
+<div class="fim"><button type="button" class="x">Fechar</button></div><p class="dica" id="ver"></p></form></dialog>
+<dialog id="dE"><form method="dialog"><h2>Arquivo pronto</h2><p id="eNome" style="margin:0"></p><div class="gm"><button type="button" class="go" id="eBx">Baixar</button><button type="button" id="eSh">Compartilhar</button></div><div class="fim"><button type="button" class="x">Fechar</button></div></form></dialog>
+<dialog id="dP"><form id="fP" novalidate><h2 id="tP">Cadastrar pessoa</h2>
+<label>Nome<input id="pNome" autocomplete="off" maxlength="80"></label>
+<div class="g2"><label>Função<input id="pFunc" autocomplete="off" maxlength="60"></label><label>Área ou turma<input id="pArea" autocomplete="off" list="areas" maxlength="60"></label></div><datalist id="areas"></datalist>
+<label>Matrícula (opcional)<input id="pMat" autocomplete="off" maxlength="30"></label>
+<div class="g2"><label>Data de admissão<input id="pAdm" type="date"></label><label>Dias de direito<input id="pDias" type="number" min="1" max="60" inputmode="numeric"></label></div>
+<label>Período aquisitivo a controlar primeiro<select id="pCic"></select><small>Escolha o mais antigo que ainda tem saldo.</small></label>
+<label>Quem cobre as férias<select id="pCob"></select></label>
+<p class="err" id="eP"></p>
+<div class="fim"><button type="button" class="x">Fechar</button><button type="button" id="pDel">Excluir</button><button class="go">Salvar pessoa</button></div></form></dialog>
+<dialog id="dF"><form id="fF" novalidate><h2 id="tF">Programar férias</h2>
+<label>Pessoa<select id="vPes"></select></label>
+<label>Período aquisitivo<select id="vCic"></select></label>
+<div class="g2"><label>Início<input id="vIni" type="date"></label><label>Dias de descanso<input id="vDias" type="number" min="1" max="60" inputmode="numeric"></label></div>
+<div class="q" id="qd"></div>
+<div><button type="button" id="sug">Sugerir melhores datas</button><div class="q" id="sugs" style="margin-top:8px"></div></div>
+<div class="g2"><label>Dias vendidos (abono)<input id="vAb" type="number" min="0" max="20" inputmode="numeric"></label><label>Status<select id="vSt"><option value="planejada">Planejada</option><option value="aprovada">Aprovada</option><option value="concluida">Concluída</option><option value="cancelada">Cancelada</option></select></label></div>
+<label class="ck"><input type="checkbox" id="v13">Adiantar 1ª parcela do 13º</label>
+<label>Observação<input id="vObs" maxlength="200" autocomplete="off"></label>
+<div id="diag" aria-live="polite"></div><button type="button" id="aviDoc">Gerar aviso de férias em PDF</button><p class="err" id="eF"></p>
+<div class="fim"><button type="button" class="x">Fechar</button><button type="button" id="vDel">Excluir</button><button class="go">Salvar férias</button></div></form></dialog>
+<dialog id="dL"><form id="fL" novalidate><h2>Colar lista da equipe</h2><p class="dica" style="margin:0">Uma pessoa por linha, separando com ponto e vírgula ou colando direto do Excel:<br>Nome; Função; Área; Admissão (dd/mm/aaaa)</p><textarea id="lTxt" rows="8" aria-label="Lista da equipe"></textarea><p class="err" id="eL"></p><div class="fim"><button type="button" class="x">Fechar</button><button class="go">Cadastrar todos</button></div></form></dialog>
+<dialog id="dC"><form id="fC" novalidate><h2>Limite, feriados e regras</h2>
+<label>Nome da empresa no aviso de férias<input id="cEmp" maxlength="100" autocomplete="off"></label>
+<label>Máximo de pessoas fora ao mesmo tempo<input id="cLim" type="number" min="1" max="99" inputmode="numeric"></label>
+<label>Descanso semanal<select id="cDes"><option value="dom">Domingo</option><option value="sd">Sábado e domingo</option></select><small>Férias não podem começar nos dois dias antes do descanso ou de um feriado.</small></label>
+<label>Feriados locais e da empresa<textarea id="cFer" rows="5"></textarea><small>Um por linha: dd/mm Nome (todo ano) ou dd/mm/aaaa Nome. Os nacionais já estão incluídos.</small></label>
+<div class="dica"><b>O que o app confere (CLT, arts. 134 a 145)</b><br>Até 3 períodos, um com 14 dias ou mais e nenhum com menos de 5; venda de até 1/3; início fora da véspera de descanso; fim dentro do prazo de concessão; aviso 30 dias antes; pagamento até 2 dias antes. Acordo coletivo pode mudar regras: confirme com o RH.</div>
+<p class="err" id="eC"></p><div class="fim"><button type="button" class="x">Fechar</button><button class="go">Salvar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="toastT"></span><button id="undo">Desfazer</button></div>
+<div id="print"></div>
+<script src="app.js"></script>
+</body>
+</html>

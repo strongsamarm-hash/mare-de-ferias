@@ -1,6 +1,6 @@
 // Funcionamento offline. Ao publicar qualquer mudança, aumente a versão aqui e em VER (app.js).
 // Só apaga caches deste app: os outros apps moram no mesmo endereço github.io.
-const VERSAO='mare-ferias-v1.0.0';
+const VERSAO='mare-ferias-v1.1.0';
 const ARQUIVOS=['./','index.html','app.css','app.js','manifest.webmanifest','outfit.woff2','figtree.woff2','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS.map(a=>new Request(a,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mare-ferias-')&&x!==VERSAO).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

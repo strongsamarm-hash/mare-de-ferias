@@ -1,5 +1,5 @@
-@font-face{font-family:Outfit;src:url(fontes/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Outfit;src:url(outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 
 :root{color-scheme:light dark;--bg:light-dark(#fff,#08191f);--ink:light-dark(#08303b,#e4f3f5);--mut:light-dark(#4a6a73,#9dbac1);--line:light-dark(#d3e3e6,#1f3d46);--soft:light-dark(#eaf6f7,#0f2830);
 --sky:light-dark(#a5e3ea,#0d2f42);--sky2:light-dark(#ffe3b3,#1b5063);--dune:light-dark(#fff4d9,#2d5a66);--dune2:light-dark(#f7d997,#234955);--sun:light-dark(#ffb52e,#f4efd6);--sea:light-dark(#0b8c9c,#0f7383);--deep:light-dark(#064a5a,#052a35);--hot:#ff5a3c;--act:light-dark(#d43a1d,#ff6b4e);--acti:light-dark(#fff,#240801);
